@@ -1,0 +1,13 @@
+flowchart LR
+    F(["frente"]) --> N1
+    L(["final"]) --> N3
+
+    subgraph Cola["ColaImpresion (cantidad = 3)"]
+        direction LR
+        N1["Nodo<br/>Dato: #001 Ana, Informe.pdf, 8 pág.<br/>Siguiente"] --> N2["Nodo<br/>Dato: #002 Carlos, Taller.docx, 3 pág.<br/>Siguiente"]
+        N2 --> N3["Nodo<br/>Dato: #003 Laura, Proyecto.pdf, 12 pág.<br/>Siguiente"]
+        N3 --> NULL(["null"])
+    end
+
+    DQ["Dequeue(): retira #001<br/>frente avanza a #002"] -.-> N1
+    EQ["Enqueue(#004): final.Siguiente = nuevo<br/>final avanza a #004"] -.-> N3

@@ -1,0 +1,61 @@
+classDiagram
+    direction LR
+
+    class Program {
+        +Main() void
+        -LeerTexto(mensaje : string) string?
+        -LeerEnteroPositivo(mensaje : string) int?
+    }
+
+    class GestorImpresion {
+        -pendientes : ColaImpresion
+        -siguienteCodigo : int
+        -trabajosImpresos : int
+        -paginasImpresas : int
+        +RegistrarTrabajo(usuario : string, documento : string, paginas : int) void
+        +ImprimirSiguiente() void
+        +ConsultarProximo() void
+        +MostrarPendientes() void
+        +ContarPendientes() void
+        +TotalPaginasPendientes() void
+        +MostrarEstadisticas() void
+        +CancelarPendientes() void
+    }
+
+    class ColaImpresion {
+        -frente : Nodo?
+        -final : Nodo?
+        -cantidad : int
+        +Enqueue(trabajo : TrabajoImpresion) void
+        +Dequeue() TrabajoImpresion?
+        +Peek() TrabajoImpresion?
+        +Count() int
+        +IsEmpty() bool
+        +Mostrar() void
+        +TotalPaginas() int
+        +Clear() void
+    }
+
+    class Nodo {
+        +Dato : TrabajoImpresion
+        +Siguiente : Nodo?
+        +Nodo(dato : TrabajoImpresion)
+    }
+
+    class TrabajoImpresion {
+        +Codigo : int
+        +Usuario : string
+        +Documento : string
+        +Paginas : int
+        +TrabajoImpresion(codigo : int, usuario : string, documento : string, paginas : int)
+        +ToString() string
+    }
+
+    Program ..> GestorImpresion : usa
+    GestorImpresion "1" *-- "1" ColaImpresion : pendientes
+    ColaImpresion "1" *-- "0..*" Nodo : contiene
+    ColaImpresion "1" --> "0..1" Nodo : frente
+    ColaImpresion "1" --> "0..1" Nodo : final
+    Nodo "1" --> "0..1" Nodo : Siguiente
+    Nodo "1" o-- "1" TrabajoImpresion : Dato
+    GestorImpresion ..> TrabajoImpresion : crea

@@ -1,0 +1,11 @@
+flowchart LR
+    C(["cabeza"]) --> N1
+
+    N1["NodoProducto<br/>Dato: 201 Teclado, 85.000, cant. 10<br/>Siguiente"] --> N2["NodoProducto<br/>Dato: 202 Mouse, 45.000, cant. 15<br/>Siguiente"]
+    N2 --> N3["NodoProducto<br/>Dato: 203 Monitor, 650.000, cant. 3<br/>Siguiente"]
+    N3 --> N4["NodoProducto<br/>Dato: 204 Disco SSD, 220.000, cant. 8<br/>Siguiente"]
+    N4 --> N5["..."]
+    N5 --> N8["NodoProducto<br/>Dato: 208 Audífonos, 95.000, cant. 6<br/>Siguiente"]
+    N8 --> NULL(["null"])
+
+    E["EliminarProducto(202):<br/>anterior (201).Siguiente = actual (202).Siguiente<br/>201 enlaza directo con 203"] -.-> N2

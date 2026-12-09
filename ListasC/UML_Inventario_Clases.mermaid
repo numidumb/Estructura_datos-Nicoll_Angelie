@@ -1,0 +1,57 @@
+classDiagram
+    direction LR
+
+    class Program {
+        +Main() void
+        -RegistrarProducto(lista : ListaProductos, alInicio : bool) void
+        -ActualizarCantidad(lista : ListaProductos) void
+        -LeerEntero(mensaje : string) int
+        -LeerCodigoPositivo(mensaje : string) int
+        -LeerTextoObligatorio(mensaje : string) string
+        -LeerPrecio(mensaje : string) decimal
+        -LeerCantidadNoNegativa(mensaje : string) int
+    }
+
+    class ListaProductos {
+        -cabeza : NodoProducto?
+        +EstaVacia() bool
+        +InsertarInicio(producto : Producto) bool
+        +InsertarFinal(producto : Producto) bool
+        +MostrarProductos() void
+        +BuscarProducto(codigo : int) Producto?
+        +EliminarProducto(codigo : int) bool
+        +ActualizarCantidad(codigo : int, nuevaCantidad : int) bool
+        +ContarProductos() int
+        +ContarUnidades() int
+        +CalcularValorInventario() decimal
+        +ProductoMasCaro() Producto?
+        +ProductosBajoStock() int
+        +OrdenarPorPrecio() void
+        +InvertirLista() void
+    }
+
+    class NodoProducto {
+        +Dato : Producto
+        +Siguiente : NodoProducto?
+        +NodoProducto(producto : Producto)
+    }
+
+    class Producto {
+        +Codigo : int
+        +Nombre : string
+        +Categoria : string
+        +Precio : decimal
+        +Cantidad : int
+        +Producto(codigo : int, nombre : string, categoria : string, precio : decimal, cantidad : int)
+        +CambiarCantidad(nuevaCantidad : int) bool
+        +ValorTotal() decimal
+        +FormatearPesos(valor : decimal)$ string
+        +ToString() string
+    }
+
+    Program ..> ListaProductos : usa
+    Program ..> Producto : crea
+    ListaProductos "1" *-- "0..*" NodoProducto : contiene
+    ListaProductos "1" --> "0..1" NodoProducto : cabeza
+    NodoProducto "1" --> "0..1" NodoProducto : Siguiente
+    NodoProducto "1" o-- "1" Producto : Dato
